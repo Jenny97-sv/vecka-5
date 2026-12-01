@@ -27,7 +27,7 @@
     --mint-50: oklch(97.5% 0.015 165);
     --mint-200: oklch(92% 0.035 165);
     --emerald-100: oklch(95.9% 0.04 144);
-    --emerald-800: oklch(52.71% 0.1654 142.1);
+    --emerald-800: oklch(42.55% 0.13003 142.174);
     --orange-100: oklch(96.8% 0.05 90);
     --orange-800: oklch(55% 0.14 75);
     --pink-100: oklch(94.8% 0.035 348);
@@ -591,6 +591,7 @@ footer {
         margin-block: var(--sp-xs);
         font-size: var(--sp-sm);
         color: var(--gray-400);
+        line-height: var(--sp-l);
     }
     li a:hover { 
         color: var(--white); 
