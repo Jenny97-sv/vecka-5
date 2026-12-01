@@ -228,9 +228,15 @@ html {
     font-weight: 600;
     cursor: pointer;
 }
-.button.secondary {
+.button-secondary {
     background-color: var(--white);
     color: var(--purple-600);
+    border: 1px solid var(--purple-600);
+    border-radius: var(--radius-m);
+    padding: var(--sp-xs) var(--sp-m);
+    font-size: var(--sp-s);
+    font-weight: 600;
+    cursor: pointer;
 }
 .icon-button {
     display: grid;
@@ -479,7 +485,7 @@ nav {
         }
 
         /* category badges */
-        .consert  { background: var(--purple-100);  color: var(--purple-800); }
+        .concert  { background: var(--purple-100);  color: var(--purple-800); }
         .market  { background: var(--emerald-100); color: var(--emerald-800); }
         .workshop { background: var(--orange-100);  color: var(--orange-800); }
         .family   { background: var(--pink-100);    color: var(--pink-800); }
