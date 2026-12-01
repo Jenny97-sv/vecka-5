@@ -110,9 +110,6 @@ html {
 body {
     font-family: var(--font-inter);
     color: var(--gray-900);
-
-    /* max-inline-size: 60rem;
-    margin:auto; */
 }
 
 h1,
@@ -147,41 +144,6 @@ p {
 
 ::-webkit-scrollbar-thumb:hover {
     background: var(--purple-400);
-}
-
-
-/* Kevin Powell's content-grid layout pattern */
-/*
-See these for more info:
-https://www.youtube.com/watch?v=c13gpBrnGEw
-https://www.youtube.com/watch?v=cf-J4ffMBfo
-*/
-.content-grid {
-    --padding-inline: calc(var(--spacing) * 6);
-    --content-max-width: 75rem;
-    --breakout-max-width: 85rem;
-
-    --breakout-size: calc((var(--breakout-max-width) - var(--content-max-width)) / 2);
-
-    display: grid;
-    grid-template-columns:
-        [full-width-start] minmax(var(--padding-inline), 1fr) [breakout-start] minmax(0, var(--breakout-size)) [content-start] minmax(min(100% - (var(--padding-inline) * 2), var(--content-max-width)), 1fr) [content-end] minmax(0, var(--breakout-size)) [breakout-end] minmax(var(--padding-inline), 1fr) [full-width-end];
-}
-
-.content-grid> :not(.breakout, .full-width),
-.full-width> :not(.breakout, .full-width) {
-    grid-column: content;
-}
-
-.content-grid>.breakout {
-    grid-column: breakout;
-}
-
-.content-grid>.full-width {
-    grid-column: full-width;
-
-    display: grid;
-    grid-template-columns: inherit;
 }
 
 
@@ -290,12 +252,6 @@ nav {
     justify-content: space-between;
     align-items: center;
 
-    /* .spyglass {
-        gap: var(--sp-xl);
-        svg { 
-            color: var(--purple-600); 
-        }
-    } */
     .menu-toggle { 
         display: none; 
     }
