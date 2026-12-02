@@ -179,26 +179,22 @@ html {
 }
 
 /* ------------ Buttons --------------*/
-.button {
+.button, .button-secondary {
     display: inline-block;
-    background-color: var(--purple-600);
     border: 1px solid var(--purple-600);
-    color: var(--white);
     border-radius: var(--radius-m);
     padding: var(--sp-xs) var(--sp-m);
     font-size: var(--sp-s);
     font-weight: 600;
     cursor: pointer;
 }
+.button {
+        background-color: var(--purple-600);
+    color: var(--white);
+}
 .button-secondary {
     background-color: var(--white);
     color: var(--purple-600);
-    border: 1px solid var(--purple-600);
-    border-radius: var(--radius-m);
-    padding: var(--sp-xs) var(--sp-m);
-    font-size: var(--sp-s);
-    font-weight: 600;
-    cursor: pointer;
 }
 .icon-button {
     display: grid;
@@ -329,7 +325,7 @@ nav {
 }
 
 /* ---------- Search band --------------*/
-.events-section {
+.find-events-section {
     background-color: var(--purple-100);
     padding: var(--sp-xl) var(--gutter);
 
@@ -370,7 +366,7 @@ nav {
     padding: var(--sp-xxl) var(--gutter);
 
     h2 { 
-        margin: 0; 
+        margin: 0;  
     }
     > a {
         color: var(--purple-600);
@@ -383,86 +379,101 @@ nav {
         margin-block-start: var(--sp-m);
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(var(--w-card), 1fr));
-        gap: var(--sp-m);
+        gap: var(--sp-m);  
+    }
+}
+
+article {
+    --card-text: var(--gray-900);
+    --card-muted: var(--gray-600);
+
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "img   img"
+        "badge date"
+        "title title"
+        "loc   loc";
+    align-items: center;
+    row-gap: var(--sp-xs);
+    padding: 0 var(--sp-m) var(--sp-m);
+    background-color: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 6px;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+
+    img {
+        grid-area: img;
+        max-inline-size: none;
+        inline-size: calc(100% + 2 * var(--sp-m));
+        margin-inline: calc(-1 * var(--sp-m));
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
+    strong {
+        grid-area: badge;
+        justify-self: start;
+        margin-block-start: var(--sp-xs);
+        padding: var(--sp-xxxs) var(--sp-xs);
+        border-radius: var(--radius-s);
+        font-size: var(--sp-xs);
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+    .date {
+        grid-area: date;
+        margin-block-start: var(--sp-xs);
+        font-size: var(--sp-sm);
+        color: var(--gray-600);
+    }
+    h3 {
+        grid-area: title;
+        font-size: var(--sp-ml);
+        font-weight: 700;
+        margin: 0;
+    }
+    .location {
+        grid-area: loc;
+        font-size: var(--sp-sm);
+        color: var(--gray-600);
     }
 
-    article {
-        position: relative;
+    /* category badges */
+    .concert  { background: var(--purple-100);  color: var(--purple-800); }
+    .market  { background: var(--emerald-100); color: var(--emerald-800); }
+    .workshop { background: var(--orange-100);  color: var(--orange-800); }
+    .family   { background: var(--pink-100);    color: var(--pink-800); }
+    .sport    { background: var(--blue-100);    color: var(--blue-800); }
+    
+
+    /* heart button */
+    .fav {
+        position: absolute;
+        inset: var(--sp-xs) var(--sp-xs) auto auto;
         display: grid;
-        grid-template-columns: 1fr auto;
-        grid-template-areas:
-            "img   img"
-            "badge date"
-            "title title"
-            "loc   loc";
-        align-items: center;
-        row-gap: var(--sp-xs);
-        padding: 0 var(--sp-m) var(--sp-m);
+        place-items: center;
+        inline-size: var(--sp-xxl);
+        block-size: var(--sp-xxl);
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
         background-color: var(--white);
-        border: 1px solid var(--gray-200);
-        border-radius: 6px;
-        box-shadow: var(--shadow-card);
-        overflow: hidden;
+        color: var(--gray-900);
+    }
 
-        img {
-            grid-area: img;
-            max-inline-size: none;
-            inline-size: calc(100% + 2 * var(--sp-m));
-            margin-inline: calc(-1 * var(--sp-m));
-            aspect-ratio: 16 / 9;
-            object-fit: cover;
-        }
-        strong {
-            grid-area: badge;
-            justify-self: start;
-            margin-block-start: var(--sp-xs);
-            padding: var(--sp-xxxs) var(--sp-xs);
-            border-radius: var(--radius-s);
-            font-size: var(--sp-xs);
-            font-weight: 600;
-            text-transform: uppercase;
-        }
-        .date {
-            grid-area: date;
-            margin-block-start: var(--sp-xs);
-            font-size: var(--sp-sm);
-            color: var(--gray-600);
-        }
-        h3 {
-            grid-area: title;
-            font-size: var(--sp-ml);
-            font-weight: 700;
-            margin: 0;
-        }
-        .location {
-            grid-area: loc;
-            font-size: var(--sp-sm);
-            color: var(--gray-600);
-        }
+    h3 { color: var(--card-text); }
+    .date,
+    .location { color: var(--card-muted); }
 
-        /* category badges */
-        .concert  { background: var(--purple-100);  color: var(--purple-800); }
-        .market  { background: var(--emerald-100); color: var(--emerald-800); }
-        .workshop { background: var(--orange-100);  color: var(--orange-800); }
-        .family   { background: var(--pink-100);    color: var(--pink-800); }
-        .sport    { background: var(--blue-100);    color: var(--blue-800); }
-        
-
-        /* heart button */
-        .fav {
-            position: absolute;
-            inset: var(--sp-xs) var(--sp-xs) auto auto;
-            display: grid;
-            place-items: center;
-            inline-size: var(--sp-xxl);
-            block-size: var(--sp-xxl);
-            margin: 0;
-            padding: 0;
-            border: 0;
-            border-radius: 50%;
-            background-color: var(--white);
-            color: var(--gray-900);
-        }
+    .fav:focus-visible { outline-color: var(--white); }
+    &:has(:focus-visible, :hover) {
+        background-color: var(--purple-600);
+        --card-text: var(--white);
+        --card-muted: var(--purple-100);
+        cursor: pointer;
     }
 }
 
