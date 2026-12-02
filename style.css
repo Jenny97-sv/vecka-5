@@ -240,7 +240,7 @@ main:focus {
 .logo, .spyglass {
     display: flex;
     align-items: center;
-    gap: var(--sp-xxs);
+    gap: var(--sp-s);
 }
 .logo-text { 
     font-weight: 800; 
