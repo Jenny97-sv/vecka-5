@@ -65,10 +65,10 @@
     --radius-l: 6px;
     --shadow-card: 0 1px 3px var(--shadow-color);
 
-    --dd: 12rem;
-
-    /* side padding that keeps content ~70rem wide while backgrounds stay full-bleed */
     --gutter: max(var(--sp-xl), calc((100% - var(--w-content)) / 2));
+
+    --card-text: var(--gray-900);
+    --card-muted: var(--gray-600);
 }
 
 
@@ -189,7 +189,7 @@ html {
     cursor: pointer;
 }
 .button {
-        background-color: var(--purple-600);
+    background-color: var(--purple-600);
     color: var(--white);
 }
 .button-secondary {
@@ -306,7 +306,7 @@ nav {
         margin-inline-end: var(--sp-xs); 
     }
 
-    /* the image grid: one tall image on the left, two stacked on the right */
+    /* one tall image on the left, two stacked on the right */
     .main-img-section {
         display: grid;
         grid-template-columns: 3fr 2fr;
@@ -320,7 +320,9 @@ nav {
             object-fit: cover;
             border-radius: var(--radius-l);
         }
-        img:first-child { grid-row: span 2; }
+        img:first-child { 
+            grid-row: span 2; 
+        }
     }
 }
 
@@ -333,7 +335,7 @@ nav {
         font-size: var(--sp-l); 
     }
 
-        form {
+    form {
         display: flex;
         flex-wrap: wrap;
         align-items: end;
@@ -384,9 +386,6 @@ nav {
 }
 
 article {
-    --card-text: var(--gray-900);
-    --card-muted: var(--gray-600);
-
     position: relative;
     display: grid;
     grid-template-columns: 1fr auto;
@@ -441,14 +440,12 @@ article {
     }
 
     /* category badges */
-    .concert  { background: var(--purple-100);  color: var(--purple-800); }
-    .market  { background: var(--emerald-100); color: var(--emerald-800); }
-    .workshop { background: var(--orange-100);  color: var(--orange-800); }
-    .family   { background: var(--pink-100);    color: var(--pink-800); }
-    .sport    { background: var(--blue-100);    color: var(--blue-800); }
+    .concert  { background: var(--purple-100);  color: var(--purple-800);  }
+    .market   { background: var(--emerald-100); color: var(--emerald-800); }
+    .workshop { background: var(--orange-100);  color: var(--orange-800);  }
+    .family   { background: var(--pink-100);    color: var(--pink-800);    }
+    .sport    { background: var(--blue-100);    color: var(--blue-800);    }
     
-
-    /* heart button */
     .fav {
         position: absolute;
         inset: var(--sp-xs) var(--sp-xs) auto auto;
@@ -464,11 +461,17 @@ article {
         color: var(--gray-900);
     }
 
-    h3 { color: var(--card-text); }
+    h3 { 
+        color: var(--card-text); 
+    }
     .date,
-    .location { color: var(--card-muted); }
+    .location { 
+        color: var(--card-muted); 
+    }
 
-    .fav:focus-visible { outline-color: var(--white); }
+    .fav:focus-visible { 
+        outline-color: var(--white); 
+    }
     &:has(:focus-visible, :hover) {
         background-color: var(--purple-600);
         --card-text: var(--white);
